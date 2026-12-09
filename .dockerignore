@@ -5,3 +5,8 @@ npm-debug.log
 .env
 .env.*
 coverage
+tests
+playwright-report
+test-results
+Kontara-Sprint3-*.zip
+Kontara-Sprint3-*/

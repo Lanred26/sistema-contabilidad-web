@@ -63,7 +63,7 @@ test('rechaza un tipo de cuenta no permitido y no lo guarda', async () => {
 test('rechaza estados escritos como texto y campos adicionales sin cambiar la cuenta', async () => {
   const code = `VAL${crypto.randomUUID().slice(0, 8)}`;
   const path = `/api/v1/companies/${companyId}/accounts`;
-  const created = await send('POST', path, { session: cookie, body: { code, name: 'Caja', type: 'ASSET' } });
+  const created = await send('POST', path, { session: cookie, body: { code, name: 'Caja', type: 'ASSET', subtype: 'Circulante' } });
   assert.equal(created.status, 201);
   const id = created.body.data.id;
   assert.equal((await send('PATCH', `${path}/${id}`, { session: cookie, body: { active: 'false' } })).status, 422);

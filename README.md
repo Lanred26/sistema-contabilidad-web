@@ -1,44 +1,37 @@
-# Kontara — Sistema de Contabilidad Web
+# Kontara
 
-Aplicación web para que pequeñas y medianas empresas administren su catálogo de cuentas, registren movimientos contables y consulten estados financieros desde un navegador.
+Kontara es una aplicación web de contabilidad para administrar empresas, cuentas y movimientos, consultar saldos y generar reportes financieros.
 
-El proyecto comenzó la implementación del Sprint 2 con una interfaz web conectada a una API REST en Node.js y Express, persistencia MySQL, autenticación mediante sesiones y los primeros flujos de catálogo, pólizas y mayor.
+## Funciones
 
-## Alcance inicial
+- Acceso por sesión y permisos de administrador, contabilidad y solo lectura.
+- Catálogo de cuentas con tipo, subtipo y saldo inicial.
+- Registro de movimientos entre dos cuentas, con Debe y Haber balanceados.
+- Consulta del mayor y del saldo de cada cuenta.
+- Balanza de comprobación, balance general y estado de resultados.
+- Comparación mensual de ingresos, gastos y utilidad o pérdida con gráficas.
+- Administración de integrantes de una empresa y exportación de reportes a Excel.
 
-- Acceso autenticado por empresa y por rol.
-- Catálogo de cuentas contables.
-- Registro de pólizas con cargos y abonos balanceados.
-- Consulta de movimientos y saldos.
-- Balance general y estado de resultados.
-- Comparación mensual, porcentajes de variación y promedios históricos.
-- Exportación de estados financieros a PDF.
+## Arquitectura y tecnologías
 
-## Tecnología propuesta
+El frontend usa React, TypeScript, Vite y Recharts. La API usa Node.js y Express. MySQL almacena los datos y Sequelize realiza las operaciones desde los repositorios. Las rutas aplican middlewares de validación, sesión, empresa y permisos; los controladores coordinan la respuesta y los servicios contienen las reglas de negocio. Los errores pasan a un middleware central.
 
-- Frontend: HTML5, CSS3 y JavaScript ES6+.
-- Backend: Node.js y Express.js mediante una API REST.
-- Base de datos: MySQL. El equipo decidió utilizarlo porque ya está disponible en su entorno de trabajo y cuenta con experiencia previa en varios proyectos.
-- Bibliotecas previstas: Chart.js para gráficas y jsPDF para exportación.
+El esquema está en `db/schema.sql`. La aplicación no recrea las tablas al arrancar. Las variables obligatorias se validan al iniciar y las contraseñas locales no se incluyen en Git.
 
-La API sigue el ejemplo de clase de Express con `mysql2/promise`: archivo de configuración separado, rutas agrupadas, controladores y validaciones de solicitud. Se conserva JavaScript ES6 porque ésa fue la decisión registrada para este proyecto en el Sprint 1.
+## Ejecutar una copia nueva en local
 
-## Documentación
+Se necesitan Docker Desktop y Node.js 24 o posterior.
 
-1. [Requisitos y alcance](docs/sprint-1/01-requisitos.md)
-2. [Casos de uso](docs/sprint-1/02-casos-de-uso.md)
-3. [Modelo entidad relación](docs/sprint-1/03-modelo-er.md)
-4. [Historias de usuario](docs/sprint-1/04-historias-de-usuario.md)
-5. [Arquitectura propuesta](docs/sprint-1/05-arquitectura.md)
-6. [Plan de seguridad](docs/sprint-1/06-seguridad.md)
-7. [Plan, responsables y evidencias](docs/sprint-1/07-plan-y-evidencias.md)
+1. Copia `.env.example` a `.env` y asigna valores propios a `DB_PASSWORD` y `MYSQL_ROOT_PASSWORD`. Elige puertos libres para `API_PORT` y `DB_PORT`.
+2. Ejecuta `docker compose up -d --build` desde la raíz del proyecto. Docker crea una base nueva, aplica el esquema y compila la interfaz.
+3. Abre `http://localhost:<API_PORT>`. En modo de desarrollo puedes usar «Crear acceso de prueba» para registrar una empresa.
 
+El volumen de MySQL conserva los datos entre reinicios. No ejecutes `docker compose down -v` si quieres conservarlos.
 
-## Inicio rápido
+## Pruebas y despliegue
 
-1. Copia `.env.example` a `.env` y define una contraseña local.
-2. Ejecuta `docker compose up -d` para iniciar MySQL 8.4.
-3. Ejecuta `npm ci` y `npm run db:migrate`.
-4. Para iniciar MySQL y la aplicación web con Docker, ejecuta `docker compose up -d --build`.
-5. Abre `http://localhost:3000` para usar la interfaz. En desarrollo, selecciona “Crear acceso de prueba” para registrar tu empresa y comenzar.
-6. También puedes iniciar la API y el frontend fuera de Docker con `npm ci` y `npm run dev`; configura antes las variables de conexión a MySQL en `.env`.
+`npm run build:frontend` comprueba y compila React. `npm test` ejecuta las pruebas unitarias y de integración; estas últimas requieren una base de datos de pruebas separada y las variables indicadas en `.env.test.example`. `npm run test:e2e` ejecuta el recorrido de navegador con Playwright. El flujo de GitHub Actions prepara una base temporal, ejecuta estas comprobaciones y construye la imagen Docker.
+
+`docker-compose.prod.yml` y `Caddyfile` contienen una configuración de despliegue con HTTPS para un servidor y dominio propios. La creación de cuentas de prueba está deshabilitada en producción; `scripts/iniciar-administrador.js` permite crear el primer administrador con variables de entorno. Esta configuración no implica que exista ya una URL pública.
+
+La documentación de planeación del primer sprint permanece en `docs/sprint-1` como antecedente del proyecto.

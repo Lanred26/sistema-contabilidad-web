@@ -1,1 +1,7 @@
-module.exports = (handler) => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
+module.exports = (handler) => async (req, res, next) => {
+  try {
+    await handler(req, res, next);
+  } catch (error) {
+    next(error);
+  }
+};

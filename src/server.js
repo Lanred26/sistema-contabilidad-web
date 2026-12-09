@@ -18,7 +18,10 @@ class Server {
   }
 
   async stop() {
-    if (this.httpServer) await new Promise((resolve, reject) => this.httpServer.close((error) => error ? reject(error) : resolve()));
+    if (this.httpServer)
+      await new Promise((resolve, reject) =>
+        this.httpServer.close((error) => (error ? reject(error) : resolve())),
+      );
     await db.close();
   }
 }
@@ -26,7 +29,9 @@ class Server {
 if (require.main === module) {
   const server = new Server({ port: config.port, app });
   server.start().catch((error) => {
-    console.error('No se pudo iniciar el servidor. Revisa la conexión y configuración local.');
+    console.error(
+      'No se pudo iniciar el servidor. Revisa la conexión y configuración local.',
+    );
     process.exitCode = 1;
   });
   process.on('SIGINT', () => server.stop().then(() => process.exit(0)));

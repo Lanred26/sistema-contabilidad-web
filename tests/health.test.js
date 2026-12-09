@@ -27,4 +27,13 @@ describe('health endpoint', () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ status: 'ok' });
   });
+
+  test('envía las rutas desconocidas al middleware central de errores', async () => {
+    const response = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
+    const body = await response.json();
+
+    expect(response.status).toBe(404);
+    expect(body.code).toBe('NOT_FOUND');
+    expect(body.requestId).toBe(response.headers.get('x-request-id'));
+  });
 });

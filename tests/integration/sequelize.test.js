@@ -9,8 +9,8 @@ let companyId, userId, debit, credit;
 beforeAll(async () => {
   const user = await auth.createDevelopmentUser({ email: `${crypto.randomUUID()}@example.test`, password: 'OnlyForIntegration123!', name: 'Prueba ORM', companyName: 'Prueba aislada', role: 'ADMIN' });
   ({ companyId, userId } = user);
-  debit = await accounts.create(companyId, { code: '100', name: 'Caja', type: 'ASSET' });
-  credit = await accounts.create(companyId, { code: '400', name: 'Ingreso', type: 'REVENUE' });
+  debit = await accounts.create(companyId, { code: '100', name: 'Caja', type: 'ASSET', subtype: 'Circulante' });
+  credit = await accounts.create(companyId, { code: '400', name: 'Ingreso', type: 'REVENUE', subtype: 'Ventas' });
 });
 afterAll(async () => { await db.end(); });
 test('un fallo de MySQL al insertar líneas revierte también la cabecera', async () => {
@@ -42,5 +42,5 @@ test('el mayor conserva centavos, saldo inicial y naturaleza acreedora', async (
 test('actualiza cuentas y conserva el contrato de errores por duplicidad', async () => {
   const updated = await accounts.update(companyId, debit.id, { name: 'Caja actualizada', active: false });
   expect(updated.active).toBe(false);
-  await expect(accounts.create(companyId, { code: '100', name: 'Duplicada', type: 'ASSET' })).rejects.toMatchObject({ status: 409 });
+  await expect(accounts.create(companyId, { code: '100', name: 'Duplicada', type: 'ASSET', subtype: 'Circulante' })).rejects.toMatchObject({ status: 409 });
 });

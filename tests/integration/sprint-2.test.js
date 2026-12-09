@@ -63,8 +63,8 @@ if (!database) {
     const suffix = crypto.randomUUID().slice(0, 8);
     const login = await send('POST', '/api/v1/auth/sessions', { body: { email: (await db.execute('SELECT email FROM users WHERE id = ?', [userId]))[0][0].email, password: 'StrongTestPassword!7' } });
     const currentCookie = login.headers.get('set-cookie').split(';')[0];
-    assert.equal((await send('POST', `/api/v1/companies/${companyId}/accounts`, { session: currentCookie, body: { code: `S${suffix}`, name: 'Prueba', type: 'ASSET' } })).status, 201);
-    assert.equal((await send('POST', `/api/v1/companies/${companyId}/accounts`, { session: currentCookie, body: { code: `S${suffix}`, name: 'Duplicada', type: 'ASSET' } })).status, 409);
+    assert.equal((await send('POST', `/api/v1/companies/${companyId}/accounts`, { session: currentCookie, body: { code: `S${suffix}`, name: 'Prueba', type: 'ASSET', subtype: 'Circulante' } })).status, 201);
+    assert.equal((await send('POST', `/api/v1/companies/${companyId}/accounts`, { session: currentCookie, body: { code: `S${suffix}`, name: 'Duplicada', type: 'ASSET', subtype: 'Circulante' } })).status, 409);
     const list = await send('GET', `/api/v1/companies/${companyId}/accounts`, { session: currentCookie });
     assert.equal(list.status, 200);
     assert.ok(list.body.data.some((account) => account.id === accountA));

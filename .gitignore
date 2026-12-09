@@ -13,6 +13,8 @@ node_modules/
 logs/
 *.log
 coverage/
+playwright-report/
+test-results/
 dist/
 build/
 *.tsbuildinfo
@@ -32,3 +34,5 @@ Thumbs.db
 
 # Archivos temporales de revisión local
 .codex-qa/
+Kontara-Sprint3-*.zip
+Kontara-Sprint3-*/

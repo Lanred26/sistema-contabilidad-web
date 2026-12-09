@@ -1,14 +1,18 @@
 const { validationResult } = require('express-validator');
+const { AppError } = require('../utils/errors');
 
-module.exports = (req, res, next) => {
+module.exports = (req, _res, next) => {
   const result = validationResult(req);
   if (!result.isEmpty()) {
-    return res.status(422).json({
-      code: 'VALIDATION_ERROR',
-      message: 'La solicitud contiene datos inválidos.',
-      requestId: req.requestId,
-      details: result.array().map(({ path, msg }) => ({ field: path, message: msg }))
-    });
+    const error = new AppError(
+      422,
+      'VALIDATION_ERROR',
+      'La solicitud contiene datos inválidos.',
+    );
+    error.details = result
+      .array()
+      .map(({ path, msg }) => ({ field: path, message: msg }));
+    return next(error);
   }
   next();
 };
