@@ -1,7 +1,0 @@
-{
-  "ASSET": ["Circulante", "Fijo", "Otros activos"],
-  "LIABILITY": ["Corto plazo", "Largo plazo", "Otro pasivo"],
-  "EQUITY": ["Capital social", "Resultados acumulados", "Patrimonio de apertura"],
-  "REVENUE": ["Ventas", "Servicios", "Otros ingresos"],
-  "EXPENSE": ["Costo de ventas", "Operación", "Administración", "Financieros", "Otros gastos"]
-}
